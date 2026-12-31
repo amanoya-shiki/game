@@ -514,7 +514,7 @@ document.getElementById("reset").onclick=()=>{apply(JSON.parse(DEF));custom=fals
 let taps=0;
 document.querySelector("h1").onclick=()=>{if(++taps>=5){const d=document.getElementById("adm");if(d){d.hidden=false;d.open=true}}};
 function title(){el(`<div class="card"><p class="c">VTuberになったらあなたの人気はどのくらい？<br>5つの質問と10回のスロットでVTuber人生が決まる！<br>目指せ！伝説のVTuber！！</p>
-<label for="nm" class="sub">活動名（空欄でもOK）</label><input id="nm" maxlength="12" placeholder="ななしの新人"><span class="sub">どのグループのVTuberと似ているか見る？</span><div class="chips" role="group">${GROUPS.map(g=>`<button type="button" data-g="${g}" aria-pressed="${g===group}">${g}</button>`).join("")}</div><button class="go" id="st">スタート</button>
+<label for="nm" class="sub">活動名（空欄でもOK）</label><input id="nm" maxlength="12" placeholder="ななしの新人"><span class="sub">最終ステータスが似ているVTuberを見る（グループを選べます）</span><div class="chips" role="group">${GROUPS.map(g=>`<button type="button" data-g="${g}" aria-pressed="${g===group}">${g}</button>`).join("")}</div><button class="go" id="st">スタート</button>
 <details id="adm" ${taps>=5?"open":"hidden"}><summary class="sub">スプレッドシートで確率を変える</summary><p class="sub">Excelファイルの数値を直して保存し、ここで選んでください。反映されるのはこのブラウザだけです。</p><input type="file" id="file" accept=".xlsx"><button type="button" id="reset">最初の設定に戻す</button><p class="sub" id="fmsg" role="status"></p></details></div>`);
 settingsUI();
 $.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{group=b.dataset.g;$.querySelectorAll("[data-g]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
